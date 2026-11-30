@@ -87,6 +87,7 @@ VS Code 中已配置任务（`.vscode/tasks.json`），可按 F8 触发。
 - [x] 四轴联动（统一节拍，同时到位）
 - [x] 按键输入 + 串口输入
 - [x] OLED 状态显示
+- [x] 供电与接口安全检查表、原理图圈注（`docs/`）
 
 待完成（对照任务书）：
 
@@ -94,14 +95,13 @@ VS Code 中已配置任务（`.vscode/tasks.json`），可按 F8 触发。
 - [ ] USB CDC / Custom HID 通信层
 - [ ] 1 ms 控制节拍定时器
 - [ ] 舵机零位与行程标定表
-- [ ] 供电与接口安全检查表、原理图标注
 
 ## 文档
 
 - [设计说明](docs/设计说明.md) —— 选型理由、采购清单与成本、舵机标定、测试记录
 - [供电与接口安全检查表](docs/供电与接口安全检查表.md) —— 逐项检查 + 原理图标注要求
 
-> 原理图请放入 `docs/schematic.pdf`，并另存一份标注版 `docs/schematic-annotated.pdf`。
+> 原理图：`docs/schematic.pdf`（核心板原件）与 `docs/schematic-annotated.pdf`（①–⑥ 圈注 + 图例）。
 
 ## 说明
 
