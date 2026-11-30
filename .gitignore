@@ -1,0 +1,19 @@
+# ---- 构建产物 ----
+build/
+mx.scratch
+*.o
+*.d
+*.elf
+*.map
+*.hex
+*.bin
+
+# ---- 编辑器 / 系统 ----
+main_integrated.txt
+*.uvguix.*
+.DS_Store
+Thumbs.db
+
+# ---- 需要提交的配置（CubeMX / VS Code）----
+!.settings
+!.vscode

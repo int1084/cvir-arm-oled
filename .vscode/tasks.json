@@ -1,0 +1,94 @@
+{
+    // ============================================================
+    //  STM32 编译 / 烧录任务
+    //  用法：Ctrl+Shift+P → "Tasks: Run Task" → 选下面任意一项
+    //        烧录也可以直接按 F8（见用户 keybindings.json）
+    // ============================================================
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // 编译：调用扩展自带的 cmake，构建 build/Debug 下的 ninja 工程
+            "label": "CMake: Build (编译)",
+            "type": "shell",
+            "command": "${userHome}/AppData/Local/STM32Cube/bundles/cmake/4.4.0+st.1/bin/cmake.exe",
+            "args": [
+                "--build", "${workspaceFolder}/build/Debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "${userHome}/AppData/Local/STM32Cube/bundles/ninja/1.13.2+st.1/bin;${env:PATH}"
+                }
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            // 一键烧录：连接 SWD → 写入 elf → 校验 → 复位运行
+            "label": "STLink: Flash (一键烧录)",
+            "type": "shell",
+            "command": "${userHome}/AppData/Local/STM32Cube/bundles/programmer/2.23.0/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c", "port=SWD", "freq=4000",
+                "-w", "${workspaceFolder}/build/Debug/${workspaceFolderBasename}.elf",
+                "-v",
+                "-rst"
+            ],
+            "group": "none",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            // 编译 + 烧录：先 Build，成功后才烧录
+            "label": "STLink: Build + Flash (编译并烧录)",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "CMake: Build (编译)",
+                "STLink: Flash (一键烧录)"
+            ],
+            "problemMatcher": []
+        },
+        {
+            // 全片擦除：芯片锁死 / 程序跑飞时用，擦完需要重新烧录
+            "label": "STLink: Full Chip Erase (全片擦除)",
+            "type": "shell",
+            "command": "${userHome}/AppData/Local/STM32Cube/bundles/programmer/2.23.0/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c", "port=SWD", "freq=4000",
+                "-e", "all"
+            ],
+            "group": "none",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            // 只连不写：检查探针/目标芯片是否正常
+            "label": "STLink: 连接测试 (只读)",
+            "type": "shell",
+            "command": "${userHome}/AppData/Local/STM32Cube/bundles/programmer/2.23.0/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c", "port=SWD", "freq=4000"
+            ],
+            "group": "none",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        }
+    ]
+}
