@@ -96,6 +96,13 @@ VS Code 中已配置任务（`.vscode/tasks.json`），可按 F8 触发。
 - [ ] 舵机零位与行程标定表
 - [ ] 供电与接口安全检查表、原理图标注
 
+## 文档
+
+- [设计说明](docs/设计说明.md) —— 选型理由、采购清单与成本、舵机标定、测试记录
+- [供电与接口安全检查表](docs/供电与接口安全检查表.md) —— 逐项检查 + 原理图标注要求
+
+> 原理图请放入 `docs/schematic.pdf`，并另存一份标注版 `docs/schematic-annotated.pdf`。
+
 ## 说明
 
 - `cmake/gcc-arm-none-eabi.cmake` 由 CubeMX 生成，未做任何修改。
